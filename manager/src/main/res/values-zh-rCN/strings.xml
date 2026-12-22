@@ -236,4 +236,8 @@
     <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> 支持现代 Shizuku，但它正在请求旧式 Shizuku。这可能是因为 Shizuku 没有运行，请在 Shizuku 应用内检查。<p>旧式 Shizuku 已于 2019 年 3 月被弃用。]]></string>
     <string name="dialog_requesting_legacy_button_open_shizuku">打开 Shizuku</string>
     <string name="wadb_notification_attempt_now">现在尝试</string>
+    <string name="home_stealth_title">对其他应用隐藏 Shizuku</string>
+    <string name="stealth_warning_compatibility_2">作为一种临时解决办法，你可以先取消隐藏 Shizuku。</string>
+
+
 </resources>
