@@ -2,9 +2,11 @@ package moe.shizuku.manager.management
 
 import android.os.Bundle
 import android.util.TypedValue
+import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.appcompat.widget.SearchView
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
@@ -70,6 +72,28 @@ class ApplicationManagementActivity : AppBarActivity() {
         })
 
         ShizukuStateMachine.addListener(stateListener)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        val searchView = SearchView(supportActionBar?.themedContext ?: this)
+        searchView.queryHint = getString(R.string.search)
+        searchView.maxWidth = Int.MAX_VALUE
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                searchView.clearFocus()
+                return true
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                adapter.filter(newText.orEmpty(), packageManager)
+                return true
+            }
+        })
+        menu.add(R.string.search)
+            .setIcon(androidx.appcompat.R.drawable.abc_ic_search_api_material)
+            .setActionView(searchView)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS or MenuItem.SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW)
+        return true
     }
 
     override fun onDestroy() {

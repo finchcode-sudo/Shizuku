@@ -297,4 +297,5 @@
     <string name="error">错误</string>
     <string name="off">关闭</string>
     <string name="choose_folder">选择文件夹</string>
+    <string name="search">搜索</string>
 </resources>

@@ -310,4 +310,5 @@
     <string name="dialog_requesting_legacy_button_open_shizuku">Open Shizuku</string>
     <string name="wadb_notification_attempt_now">Attempt now</string>
 
+    <string name="search">Search</string>
 </resources>
