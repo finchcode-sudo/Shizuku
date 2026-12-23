@@ -1,6 +1,8 @@
 name: Build App
 
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
     inputs:
       debug:
@@ -98,7 +100,7 @@ jobs:
           subject-path: manager/build/outputs/apk/release/*.apk
 
   release:
-    if: ${{ !inputs.debug }}
+    if: ${{ github.event_name == 'workflow_dispatch' && !inputs.debug }}
     needs: [build]
     runs-on: ubuntu-latest
     permissions:
