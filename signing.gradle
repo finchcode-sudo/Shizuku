@@ -1,17 +1,5 @@
-def ksFile = rootProject.file("signing.properties")
-def props = new Properties()
-if (ksFile.canRead()) {
-    props.load(new FileInputStream(ksFile))
-
-    if (props != null) {
-        android.signingConfigs.sign.storeFile file(props["KEYSTORE_FILE"])
-        android.signingConfigs.sign.storePassword props["KEYSTORE_PASSWORD"]
-        android.signingConfigs.sign.keyAlias props["KEYSTORE_ALIAS"]
-        android.signingConfigs.sign.keyPassword props["KEYSTORE_ALIAS_PASSWORD"]
-    }
-} else {
-    android.signingConfigs.sign.storeFile = android.signingConfigs.debug.storeFile
-    android.signingConfigs.sign.storePassword = android.signingConfigs.debug.storePassword
-    android.signingConfigs.sign.keyAlias = android.signingConfigs.debug.keyAlias
-    android.signingConfigs.sign.keyPassword = android.signingConfigs.debug.keyPassword
-}
+// Test signing key committed to the repo, so every build installs over the previous one
+android.signingConfigs.sign.storeFile = rootProject.file("testkey.jks")
+android.signingConfigs.sign.storePassword = "android"
+android.signingConfigs.sign.keyAlias = "androiddebugkey"
+android.signingConfigs.sign.keyPassword = "android"
