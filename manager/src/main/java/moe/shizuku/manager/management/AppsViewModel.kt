@@ -30,15 +30,16 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val list: MutableList<PackageInfo> = ArrayList()
-                var count = 0
+                val granted = mutableSetOf<PackageInfo>()
                 for (pi in AuthorizationManager.getPackages(
                     exclude = listOf(appContext.packageName)
                 )) {
                     list.add(pi)
-                    if (AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)) count++
+                    if (AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)) granted.add(pi)
                 }
-                if (!onlyCount) _packages.postValue(Resource.success(list))
-                _grantedCount.postValue(Resource.success(count))
+                // Granted apps first; the sort is stable, so the original order is kept within each group
+                if (!onlyCount) _packages.postValue(Resource.success(list.sortedByDescending { it in granted }))
+                _grantedCount.postValue(Resource.success(granted.size))
             } catch (e: CancellationException) {
 
             } catch (e: Throwable) {
